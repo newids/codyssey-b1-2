@@ -1,11 +1,11 @@
-# motion/(제작 과정 모션 그래픽)을 GitHub Pages로 배포한다. React 앱은 Vercel이 배포한다.
-name: Deploy motion to GitHub Pages
+# demo/video/(제작 과정 모션 그래픽)는 첫 화면에, demo/player/(시연 재생기)는 /player/ 에 GitHub Pages로 배포한다. React 앱은 Vercel이 배포한다.
+name: Deploy demo to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - 'motion/**'
+      - 'demo/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -27,8 +27,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # mp4는 저장소에 두지 않고 여기서 녹화한다. demo/video가 그대로면 캐시에 있는 영상을 쓴다.
+      - name: Restore recorded video
+        id: video
+        uses: actions/cache@v6
+        with:
+          path: demo/video/guide-motion.mp4
+          key: video-${{ hashFiles('demo/video/**') }}
+      - name: Record video
+        if: steps.video.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save playwright@1.66.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core" node demo/video/render.mjs
+      # 재생기에는 재생에 필요한 파일만 싣는다. 기록기(record/)는 뺀다.
+      - name: Prepare site
+        run: |
+          cp -R demo/video _site
+          mkdir _site/player
+          cp -R demo/player/index.html demo/player/player.css demo/player/player.js demo/player/data.js demo/player/favicon.svg demo/player/shots _site/player/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: motion
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v5
