@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>React Playground 시연 재생기</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="player.css" />
+</head>
+<body>
+<header class="top">
+  <h1>React Playground 시연 재생기</h1>
+  <nav id="programs" aria-label="시연 선택"></nav>
+</header>
+
+<main id="stage">
+  <section class="caption" aria-label="설명">
+    <ol id="flow" aria-label="이 동작의 단계"></ol>
+    <p id="cap"></p>
+    <p id="why"></p>
+  </section>
+
+  <section class="screen" id="screen" aria-label="앱 화면">
+    <div class="address"><span id="url"></span></div>
+    <div class="view" id="view">
+      <img id="shot" alt="" />
+      <div id="spots" aria-hidden="true"></div>
+      <svg id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1.2L16.5 22l-3.2 1.4-3.4-7.700L4 20z" /></svg>
+    </div>
+  </section>
+
+  <section class="inside" id="inside" aria-label="React 안에서 일어난 일">
+    <div class="panel" id="p-route"><h2>라우트</h2><div></div></div>
+    <div class="panel" id="p-state"><h2>바뀐 state</h2><div></div></div>
+    <div class="panel" id="p-request"><h2>요청</h2><div></div></div>
+    <div class="panel" id="p-render"><h2>렌더링한 컴포넌트</h2><div></div></div>
+    <div class="panel" id="p-table"><h2>DB</h2><div></div></div>
+  </section>
+
+  <section class="code" id="code" aria-label="소스 코드" tabindex="0" hidden></section>
+
+  <section class="intro" id="intro" aria-label="장 소개">
+    <div>
+      <p id="intro-label"></p>
+      <h2 id="intro-title"></h2>
+      <p id="intro-desc"></p>
+      <p class="check"><b>확인할 평가 항목</b><span id="intro-check"></span></p>
+    </div>
+    <img id="intro-shot" alt="" />
+  </section>
+</main>
+
+<footer class="controls">
+  <nav id="chapters" aria-label="장 선택"></nav>
+  <div class="buttons">
+    <button id="play" class="primary">재생</button>
+    <button id="prev">이전 단계</button>
+    <button id="next">다음 단계</button>
+    <button id="next-action" class="wide-only">다음 동작</button>
+    <button id="pause-mode" aria-pressed="false">동작마다 멈춤</button>
+    <button id="speed">속도 1배</button>
+    <span id="count"></span>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
