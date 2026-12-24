@@ -1,4 +1,4 @@
-# demo/video/(제작 과정 모션 그래픽)는 첫 화면에, demo/player/(시연 재생기)는 /player/ 에 GitHub Pages로 배포한다. React 앱은 Vercel이 배포한다.
+# demo/player/(시연 재생기)는 첫 화면에, demo/video/(제작 과정 모션 그래픽)는 /video/ 에 GitHub Pages로 배포한다. React 앱은 Vercel이 배포한다.
 name: Deploy demo to GitHub Pages
 
 on:
@@ -48,12 +48,13 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/pw" --no-save playwright@1.66.1
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
           PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core" PYTHON="$RUNNER_TEMP/venv/bin/python" node demo/video/render.mjs
-      # 재생기에는 재생에 필요한 파일만 싣는다. 기록기(record/)는 뺀다.
+      # 재생기에는 재생에 필요한 파일만 싣는다. 기록기(record/)는 뺀다. 재생기의 전 주소 /player/ 는 첫 화면으로 넘긴다.
       - name: Prepare site
         run: |
-          cp -R demo/video _site
-          mkdir _site/player
-          cp -R demo/player/index.html demo/player/player.css demo/player/player.js demo/player/data.js demo/player/favicon.svg demo/player/shots _site/player/
+          mkdir -p _site/player
+          cp -R demo/video _site/video
+          cp -R demo/player/index.html demo/player/player.css demo/player/player.js demo/player/data.js demo/player/favicon.svg demo/player/shots _site/
+          echo '<!doctype html><meta charset="utf-8"><title>React Playground 시연 재생기</title><script>location.replace("../" + location.hash)</script><a href="../">시연 재생기</a>' > _site/player/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

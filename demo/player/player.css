@@ -1,6 +1,6 @@
-/* 글꼴은 모션 그래픽 것을 함께 쓴다. 저장소와 Pages에서 폴더 위치가 달라 두 경로를 차례로 찾는다. */
-@font-face{font-family:'Pretendard Variable';src:url(../video/assets/PretendardVariable.woff2) format('woff2'),url(../assets/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-display:swap}
-@font-face{font-family:'JetBrains Mono';src:url(../video/assets/jetbrains-mono-latin-wght-normal.woff2) format('woff2'),url(../assets/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap}
+/* 글꼴은 모션 그래픽 것을 함께 쓴다. Pages와 저장소에서 폴더 위치가 달라 두 경로를 차례로 찾는다. */
+@font-face{font-family:'Pretendard Variable';src:url(video/assets/PretendardVariable.woff2) format('woff2'),url(../video/assets/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(video/assets/jetbrains-mono-latin-wght-normal.woff2) format('woff2'),url(../video/assets/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap}
 
 :root{
   color-scheme:light dark;
@@ -34,7 +34,9 @@ button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accen
 
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 24px 4px}
 .top h1{font-size:18px;font-weight:700;margin-right:auto}
-#programs{display:flex;gap:8px}
+#programs,#links{display:flex;gap:8px}
+#links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink-2)}
+#links a:hover{color:var(--accent)}
 
 main{position:relative;display:grid;grid-template:auto minmax(0,1fr)/var(--screen,58%) minmax(0,1fr);gap:12px 20px;padding:4px 24px 12px}
 .caption{grid-column:1/-1;min-height:100px}

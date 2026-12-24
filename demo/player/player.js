@@ -293,8 +293,8 @@
   addEventListener('click', (event) => { if (event.detail > 0) event.target.closest?.('button')?.blur(); });
   addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const isOnButton = Boolean(event.target.closest?.('button'));
-    const run = { ArrowRight: () => move(1), ArrowLeft: () => move(-1), ...(isOnButton ? {} : { ' ': togglePlay, Enter: nextAction }) }[event.key];
+    const isOnControl = Boolean(event.target.closest?.('button,a'));
+    const run = { ArrowRight: () => move(1), ArrowLeft: () => move(-1), ...(isOnControl ? {} : { ' ': togglePlay, Enter: nextAction }) }[event.key];
     if (!run) return;
     event.preventDefault();
     run();
