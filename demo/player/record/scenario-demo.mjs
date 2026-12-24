@@ -27,7 +27,7 @@ export async function recordDemo(r) {
 }
 
 async function routing(r) {
-  r.chapter('a1', '이동', '버튼과 주소가 화면을 바꾼다', '홈의 버튼 데모로 상태와 렌더링의 관계를 보고, 새로고침 없이 페이지를 옮겨 다닙니다.', '라우팅 5개 이상, 상태에 따라 바뀌는 화면 3곳 이상');
+  r.chapter('a1', '이동', '버튼과 주소로 화면을 바꾼다', '홈의 버튼 데모로 상태와 렌더링의 관계를 보고, 새로고침 없이 페이지를 옮겨 다닙니다.', '라우팅 5개 이상, 상태에 따라 바뀌는 화면 3곳 이상');
   await r.goto('/', button('버튼 누르기'));
   await r.press({ click: button('버튼 누르기'), look: [[button('버튼 누르기'), '클릭']], cap: '홈에서 버튼을 누릅니다', why: '이 사이트가 설명하는 원리를 가장 작게 보여 주는 데모입니다.' });
   await r.see({ op: '상태', until: (p) => p.locator('output').filter({ hasText: '1' }), look: [[css('output'), 'count']], cap: 'count가 0에서 1로 바뀌고 숫자가 다시 그려집니다', why: '다시 그려진 것은 state를 가진 FlowDemo와 그 자식뿐입니다. 홈 페이지 전체를 다시 그리지 않습니다.' });
@@ -36,14 +36,14 @@ async function routing(r) {
   await r.see({ op: '렌더링', until: heading('8개 레슨으로 배우는 React'), look: [[heading('8개 레슨으로 배우는 React'), 'LessonListPage']], cap: '주소가 /lessons로 바뀌고 레슨 목록이 나옵니다', why: 'React Router가 주소에 맞는 페이지 컴포넌트를 골라 그립니다. 레슨은 코드에 든 정적 데이터라 요청이 없습니다.' });
 
   await r.press({ click: button(/^응용/), look: [[button(/^응용/), 'setLevel']], cap: '난이도 필터에서 응용을 누릅니다', why: '필터 값은 LessonListPage의 level state입니다.' });
-  await r.see({ op: '렌더링', until: (p) => p.locator('button[aria-pressed=true]').filter({ hasText: '응용' }), look: [[css('main article'), '응용 레슨만']], cap: '응용 레슨만 남습니다', why: 'level이 바뀌면 useMemo가 목록을 다시 거르고 화면이 따라옵니다. DOM을 직접 숨기는 코드는 없습니다.' });
+  await r.see({ op: '렌더링', until: (p) => p.locator('button[aria-pressed=true]').filter({ hasText: '응용' }), look: [[css('main article'), '응용 레슨만']], cap: '응용 레슨만 남습니다', why: 'level이 바뀌면 useMemo가 목록을 다시 거르고 화면도 바뀝니다. DOM을 직접 숨기는 코드는 없습니다.' });
 
   await r.press({ click: css('main article a'), look: [[css('main article a'), 'Link']], cap: '레슨 카드를 누릅니다', why: '카드 제목의 링크가 /lessons/레슨이름 주소로 이어집니다.' });
   await r.see({ op: '렌더링', until: heading('이 레슨의 학습 노트'), look: [[css('main h1'), 'useParams의 slug']], cap: '주소의 slug로 레슨 하나를 찾아 그립니다', why: '라우트는 /lessons/:slug 하나이고 레슨 8개가 함께 씁니다. 이 레슨에 달린 노트는 이때 요청합니다.' });
 }
 
 async function listAndSearch(r) {
-  r.chapter('a2', '조회·검색', '로딩에서 성공, 그리고 빈 상태까지', '학습 노트 목록을 불러오고 제목으로 검색합니다. 응답을 잠시 붙잡아 로딩 화면도 확인합니다.', '로딩·성공·빈 상태 표현, useEffect와 데이터 요청, 상태의 위치');
+  r.chapter('a2', '조회·검색', '로딩에서 성공, 그리고 빈 상태까지', '학습 노트 목록을 불러오고 제목으로 검색합니다. 응답을 잠시 늦춰 로딩 화면도 확인합니다.', '로딩·성공·빈 상태 표현, useEffect와 데이터 요청, 상태의 위치');
   await r.goto('/lessons', heading('8개 레슨으로 배우는 React'));
   r.network.hold();
   await r.press({ click: nav('학습 노트'), look: [[nav('학습 노트'), 'NavLink']], cap: '학습 노트로 이동합니다', why: '이번 페이지는 서버에서 데이터를 받아야 합니다.' });
@@ -59,7 +59,7 @@ async function listAndSearch(r) {
 }
 
 async function loginGuard(r) {
-  r.chapter('a3', '로그인', '로그인이 필요한 페이지는 돌아올 주소를 기억한다', '비로그인 상태로 내 진도에 들어가면 로그인 페이지로 갔다가, 로그인한 뒤 원래 가려던 곳으로 돌아옵니다.', '보너스: 전역 상태, 인증과 보호 라우트');
+  r.chapter('a3', '로그인', '로그인이 필요하면 돌아올 주소를 기억해 둔다', '비로그인 상태로 내 진도에 들어가면 로그인 페이지로 갔다가, 로그인한 뒤 원래 가려던 곳으로 돌아옵니다.', '보너스: 전역 상태, 인증과 보호 라우트');
   await r.goto('/notes', text('3개의 노트'));
   await r.press({ click: nav('내 진도'), look: [[nav('내 진도'), '/profile']], cap: '로그인하지 않고 내 진도를 누릅니다', why: '/profile은 ProtectedRoute 아래에 있는 라우트입니다.' });
   await r.see({ op: '라우트', until: css('#google-stub'), look: [[css('main h1'), 'LoginPage']], cap: '로그인 페이지로 바뀝니다', why: 'user가 없으면 ProtectedRoute가 /login으로 보냅니다. 원래 주소 /profile은 location.state.from에 담아 둡니다.' });
@@ -84,7 +84,7 @@ async function createNote(r) {
     click: title, look: [[title, '제목과 내용']], cap: '제목과 내용을 입력합니다', why: '입력창의 값은 useNoteForm의 values가 정합니다. 입력할 때마다 onChange가 values를 새 객체로 바꿉니다.',
     act: async (p) => { await title(p).fill(NOTE_TITLE); await content(p).fill(NOTE_BODY); },
   });
-  await r.see({ op: '렌더링', until: (p) => p.getByLabel('미리보기').getByText(NOTE_TITLE), look: [[(p) => p.getByLabel('미리보기'), '같은 values']], cap: '미리보기가 바로 따라오고 에러가 사라집니다', why: '입력창과 미리보기는 같은 values를 읽습니다. 에러도 values에서 다시 계산한 값이라 따로 지울 필요가 없습니다.' });
+  await r.see({ op: '렌더링', until: (p) => p.getByLabel('미리보기').getByText(NOTE_TITLE), look: [[(p) => p.getByLabel('미리보기'), '같은 values']], cap: '미리보기가 바로 바뀌고 에러가 사라집니다', why: '입력창과 미리보기는 같은 values를 읽습니다. 에러도 values에서 다시 계산한 값이라 따로 지울 필요가 없습니다.' });
 
   r.network.hold();
   await r.press({ click: button('저장'), look: [[button('저장'), 'submit']], cap: '저장을 누릅니다', why: '이번에는 검증을 통과합니다.' });
@@ -128,7 +128,7 @@ async function failure(r) {
   await r.see({ op: '렌더링', until: heading('요청에 실패했습니다'), look: [[css('main [role=alert]'), 'ErrorState']], cap: '실패 이유와 다시 시도 버튼이 나옵니다', why: 'Supabase 클라이언트가 조회를 몇 번 더 시도하고도 안 되면 useAsync가 status를 error로 바꿉니다. 영어 오류는 toUserMessage가 읽을 수 있는 문장으로 옮깁니다.' });
   r.network.reconnect();
   await r.press({ click: button('다시 시도'), look: [[button('다시 시도'), 'refetch']], cap: '연결된 뒤 다시 시도를 누릅니다', why: 'refetch는 tick state를 1 올리기만 합니다.' });
-  await r.see({ op: '렌더링', until: text('3개의 노트'), look: [[css('main article'), 'success']], cap: 'tick이 바뀌어 useEffect가 다시 실행되고 목록이 나옵니다', why: 'error → loading → success. 화면은 status만 보고 정해집니다.' });
+  await r.see({ op: '렌더링', until: text('3개의 노트'), look: [[css('main article'), 'success']], cap: 'tick이 바뀌어 useEffect가 다시 실행되고 목록이 나옵니다', why: 'error → loading → success. 화면은 status만으로 정해집니다.' });
 }
 
 async function quizAndProgress(r) {
@@ -142,11 +142,11 @@ async function quizAndProgress(r) {
   await r.see({ op: '렌더링', until: text('점수가 저장되었습니다.'), scrollTo: text('점수가 저장되었습니다.'), look: [[text('점수가 저장되었습니다.'), '3 / 4']], cap: '정답과 해설이 나오고 점수가 저장됩니다', why: 'isGraded가 true가 되면 보기의 색과 해설이 바뀝니다. 점수는 quiz_attempts에 한 행으로 남습니다.' });
 
   r.network.hold();
-  await r.press({ click: button('이 레슨 완료로 표시'), look: [[button('이 레슨 완료로 표시'), 'toggle']], cap: '이 레슨을 완료로 표시합니다', why: '진도는 바로 반응하는 것이 중요해서 다르게 처리합니다.' });
+  await r.press({ click: button('이 레슨 완료로 표시'), look: [[button('이 레슨 완료로 표시'), 'toggle']], cap: '이 레슨을 완료로 표시합니다', why: '진도는 빠른 반응이 중요해서 다르게 처리합니다.' });
   await r.see({ op: '상태', until: css('main header :text-is("완료")'), scrollTo: css('main h1'), look: [[css('main header :text-is("완료")'), '응답 전']], cap: '아직 응답이 없는데 완료 표시가 먼저 붙습니다', why: 'optimistic state를 먼저 바꾸는 낙관적 업데이트입니다. 요청이 실패하면 이전 값으로 되돌립니다.' });
   r.network.release();
   await r.see({ op: '렌더링', until: toast('레슨 1 완료'), look: [[toast('레슨 1 완료'), '201 응답']], cap: '저장이 끝나면 서버의 진도를 다시 읽습니다', why: '먼저 바꾼 화면과 서버의 값이 같아집니다.' });
 
   await r.press({ click: nav('내 진도'), look: [[nav('내 진도'), '/profile']], cap: '내 진도에서 결과를 확인합니다', why: '이번에는 로그인되어 있어서 ProtectedRoute를 통과합니다.' });
-  await r.see({ op: '렌더링', until: text('3 / 4'), look: [[css('main dl'), '1 / 8 레슨']], cap: '완료한 레슨과 퀴즈 점수, 내 노트가 한 화면에 모입니다', why: '진도·퀴즈·노트 훅 세 개가 각자 요청하고 각자의 상태를 가집니다. 하나가 늦어도 나머지는 먼저 나옵니다.' });
+  await r.see({ op: '렌더링', until: text('3 / 4'), look: [[css('main dl'), '1 / 8 레슨']], cap: '완료한 레슨과 퀴즈 점수, 내 노트가 한 화면에 모입니다', why: '진도·퀴즈·노트 훅 세 개가 각자 요청하고 상태도 따로 둡니다. 하나가 늦어도 나머지는 먼저 나옵니다.' });
 }

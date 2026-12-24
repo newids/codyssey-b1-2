@@ -43,7 +43,7 @@ const STEPS = [
   { d: 4, h: '색과 간격을 토큰으로 묶는다', why: '컴포넌트 CSS는 전부 var(--…)만 쓴다.',
     html: `<div class="pane box" style="left:0;top:0;width:880px;height:440px">${demo('lt', 'oklch(99% .006 245)', 'oklch(21% .03 260)', 'oklch(34% .03 260)', 'oklch(88% .06 215)', 'oklch(38% .13 225)', 'oklch(38% .13 225)', '#fff', ['oklch(82% .13 212)', 'oklch(80% .13 302)', 'oklch(86% .12 162)', 'oklch(38% .13 225)'])}${demo('dk', 'oklch(17% .03 262)', 'oklch(95% .012 90)', 'oklch(84% .015 90)', 'oklch(36% .07 220)', 'oklch(86% .08 210)', 'oklch(86% .08 210)', 'oklch(16% .03 260)', ['oklch(38% .13 215)', 'oklch(33% .15 300)', 'oklch(35% .11 165)', 'oklch(86% .08 210)'])}</div>`,
     play(tl, q, t) { pop(tl, q('.box'), t + .45); tl.fromTo(q('.lt .sw i'), { scale: 0 }, { scale: 1, duration: .5, stagger: .07, ease: 'back.out(1.6)' }, t + .8); tl.fromTo(q('.dk'), { clipPath: 'circle(0px at 780px 380px)' }, { clipPath: 'circle(980px at 780px 380px)', duration: 1, ease: 'power2.inOut' }, t + 1.9); } },
-  { d: 3.9, h: 'React를 모르는 데이터 계층', why: 'React import가 없어서 DOM 없이 테스트한다.',
+  { d: 3.9, h: 'React와 분리한 데이터 계층', why: 'React import가 없어서 DOM 없이 테스트한다.',
     html: LIB.map(([f, r], i) => `<div class="pane row" style="top:${i * 94}px"><b>${f}</b><span>${r}</span><em>${ICON.check}</em></div>`).join(''),
     play(tl, q, t) { pop(tl, q('.row'), t + .45, { stagger: .09 }); tl.fromTo(q('.row em'), { scale: 0 }, { scale: 1, duration: .4, stagger: .12, ease: 'back.out(2)' }, t + 1.6); } },
   { d: 5, h: '쓰기는 본인만, DB가 막는다', why: 'anon 키는 공개된다. RLS가 유일한 보안 경계다.',
@@ -79,7 +79,7 @@ const STEPS = [
       tl.fromTo(q('.av'), { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(1.8)', ...s }, up[0] + .2);
       tl.fromTo(q('.dark'), { scaleY: 0 }, { scaleY: 1, duration: .5, ease: 'power2.inOut', ...s }, up[1] + .2).to(q('.mini .bar'), { backgroundColor: 'rgba(196,207,219,.35)', duration: .4 }, up[1] + .35);
       tl.fromTo(q('.tst'), { y: 70 }, { y: 0, duration: .5, ease: 'expo.out', ...s }, up[2] + .2); } },
-  { d: 5, h: '네 가지 상태를 한 컴포넌트로', why: '모든 핵심 화면이 AsyncBoundary를 지난다.',
+  { d: 5, h: '네 가지 상태를 한 컴포넌트로', why: '모든 핵심 화면이 AsyncBoundary를 거친다.',
     html: `<div class="abs mono" style="left:4px;top:0;font-size:31px;font-weight:600">&lt;AsyncBoundary</div>${['loading', 'error', 'success', 'success'].map((s, i) => `<div class="abs mono pr p${i}" style="left:276px;top:0;font-size:31px;font-weight:600;color:var(--accent);white-space:pre">status="${s}"${i === 2 ? ' isEmpty' : ''}<span style="color:var(--ink)">&gt;</span></div>`).join('')}
       <div class="pane fr" style="left:0;top:66px;width:880px;height:380px;overflow:hidden">
         <div class="state s0">${[620, 700, 480].map((w) => `<div class="bar" style="width:${w}px;height:40px;border-radius:20px"></div>`).join('')}</div>
