@@ -23,7 +23,9 @@ const PLATES = [
   ['배포', 'ship', '<path d="M0 85V-85M-70-20L0-88L70-20M-95 95H95"/>'],
 ];
 const lerp = (a, b, t) => a + (b - a) * t;
-const P = PLATES.map(() => ({ x: 0, z: 0, o: 0, lit: 0, art: 0, m: 1, fw: 420, fh: 116, fr: 58, fth: 14, fx: 0, fy: 0, dark: 0, txt: 1 }));
+const P = PLATES.map(() => ({ x: 0, z: 0, o: 0, lit: 0, hot: 0, art: 0, m: 1, fw: 420, fh: 116, fr: 58, fth: 14, fx: 0, fy: 0, dark: 0, txt: 1 }));
+/* 장면별 그리기 함수(scenes.js)가 여기에 등록된다 */
+const HOOKS = [];
 const cam = { x: 960, y: 760, s: 1, gap: GAP, ghost: 0, ghostN: 0 };
 
 const svg = document.getElementById('stack');
@@ -43,7 +45,7 @@ const sh = el('radialGradient', defs, { id: 'shadow' });
 const world = el('g', svg);
 const shadow = el('ellipse', world, { fill: 'url(#shadow)', rx: L * 1.12, ry: L * .58 });
 const ghosts = PLATES.map(() => el('path', world, { fill: 'none', 'stroke-width': 2, 'stroke-dasharray': '9 8' }));
-ghosts.forEach((g) => { g.style.stroke = 'oklch(38% .13 225 / .6)'; });
+ghosts.forEach((g, i) => { g.style.stroke = 'oklch(38% .13 225 / .6)'; g.style.fill = HUE[PLATES[i][1]].l; });
 const nodes = PLATES.map(([name, hue, art], i) => {
   const c = HUE[hue], g = el('g', world);
   const side = el('path', g, { fill: `url(#side-${hue})` });
@@ -97,6 +99,7 @@ function draw() {
       ghosts[i].setAttribute('d', toPath(pts));
     }
     ghosts[i].style.opacity = gk;
+    ghosts[i].style.fillOpacity = p.hot;
     n.g.style.display = p.o > .001 ? '' : 'none';
     if (p.o <= .001) return;
     n.g.style.opacity = p.o;
@@ -117,4 +120,5 @@ function draw() {
     n.text.setAttribute('transform', `matrix(${ex[0]} ${ex[1]} 0 1 ${tx} ${ty + th / 2 + 9})`);
     n.text.style.opacity = p.txt * Math.max(0, m * 3 - 2);
   });
+  HOOKS.forEach((f) => f());
 }

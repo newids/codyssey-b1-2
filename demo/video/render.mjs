@@ -23,9 +23,12 @@ const open = async () => {
 const args = process.argv.slice(2);
 if (args[0] === '--still') {
   mkdirSync(args[2], { recursive: true });
-  const page = await open();
-  console.log(await page.evaluate(() => JSON.stringify({ d: DURATION, ...MARKS })));
-  for (const s of args[1].split(',')) { await page.evaluate((v) => seek(v), +s); await page.screenshot({ path: path.join(args[2], `${s}.png`) }); }
+  const times = args[1].split(',');
+  const pages = await Promise.all(Array.from({ length: Math.min(4, times.length) }, open));
+  console.log(await pages[0].evaluate(() => JSON.stringify({ d: DURATION, ...MARKS })));
+  await Promise.all(pages.map(async (page) => {
+    for (let s = times.shift(); s; s = times.shift()) { await page.evaluate((v) => seek(v), +s); await page.screenshot({ path: path.join(args[2], `${s}.png`) }); }
+  }));
 } else {
   const out = path.resolve(args[0] ?? path.join(here, 'guide-motion.mp4'));
   const dir = mkdtempSync(path.join(tmpdir(), 'motion-'));
