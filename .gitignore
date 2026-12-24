@@ -15,3 +15,4 @@ supabase/.branches
 .impeccable/mocks/
 # 영상은 GitHub Pages에 배포할 때 녹화한다
 demo/video/*.mp4
+__pycache__
