@@ -24,7 +24,7 @@ React 18 + React Router 6 + Supabase로 만든 **React 학습용 SPA**입니다.
 | 자료 | 내용 |
 | --- | --- |
 | [시연 재생기](https://newids.github.io/codyssey-b1-2/player/) ([소스](demo/player/)) | 앱을 실제로 조작하며 기록한 화면을 한 단계씩 재생합니다. 옆에 그 순간의 라우트, 바뀐 state, 요청, 렌더링한 컴포넌트, DB 행이 함께 나옵니다 |
-| [모션 그래픽](https://newids.github.io/codyssey-b1-2/guide-motion.mp4) | 제작 과정과 결과를 소개하는 영상. 한국어 나레이션과 음악이 나옵니다. 소리 없는 [웹 버전](https://newids.github.io/codyssey-b1-2/)도 있습니다 |
+| [walkthrough.mp4](https://newids.github.io/codyssey-b1-2/walkthrough.mp4) | 제작 과정과 결과를 소개하는 모션 그래픽 영상. 한국어 나레이션과 음악이 나옵니다. 영상 플레이어 [index.html](https://newids.github.io/codyssey-b1-2/)([소스](demo/video/))에서는 같은 화면을 소리 없이, 재생 위치를 옮겨 가며 볼 수 있습니다 |
 
 재생기는 내려받은 저장소에서 `demo/player/index.html`을 브라우저로 열면 서버 없이 동작합니다. Space는 재생/일시 정지, ←/→는 이전/다음 단계, Enter는 다음 동작이고, `index.html#a4`처럼 주소로 장을 바로 열 수 있습니다.
 
@@ -145,7 +145,7 @@ src/
 supabase/migrations 스키마 + RLS
 docs/               가이드 · 평가 설명서 · 설정 가이드
 demo/
-  video/            모션 그래픽 (웹 버전, 렌더러. 영상은 배포할 때 녹화)
+  video/            모션 그래픽 (영상 플레이어 index.html, 녹화기 render.mjs. walkthrough.mp4는 배포할 때 녹화)
   player/           시연 재생기 (record/ 는 기록기, data.js 와 shots/ 는 기록 결과)
 ```
 

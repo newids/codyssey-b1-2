@@ -40,7 +40,7 @@ if (args[0] === '--still') {
     for (let s = times.shift(); s; s = times.shift()) { await page.evaluate((v) => seek(v), +s); await page.screenshot({ path: path.join(args[2], `${s}.png`) }); }
   }));
 } else if (args[0] === '--sound') {
-  const out = path.resolve(args[1] ?? path.join(here, 'guide-motion.mp4'));
+  const out = path.resolve(args[1] ?? path.join(here, 'walkthrough.mp4'));
   const dir = mkdtempSync(path.join(tmpdir(), 'motion-'));
   const wav = await makeSound(await open(), dir), next = `${out}.new.mp4`;
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', out, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', ...AUDIO, next]);
@@ -48,7 +48,7 @@ if (args[0] === '--still') {
   rmSync(dir, { recursive: true });
   console.log(`소리를 입혔습니다 → ${out}`);
 } else {
-  const out = path.resolve(args[0] ?? path.join(here, 'guide-motion.mp4'));
+  const out = path.resolve(args[0] ?? path.join(here, 'walkthrough.mp4'));
   const dir = mkdtempSync(path.join(tmpdir(), 'motion-'));
   const pages = await Promise.all(Array.from({ length: WORKERS }, open));
   const wav = await makeSound(pages[0], dir);
